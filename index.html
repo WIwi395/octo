@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>يومي في شهر ١٠</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column, sticky progress bar on top, one card per part of the day, big tap targets */
+:root {
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --ink: #16302b;
+  --muted: #5b726c;
+  --line: #d3dfdb;
+  --accent: #1f6f5b;
+  --accent-soft: #dcefe8;
+  --gold: #a87b1c;
+  --font-display: "Reem Kufi", "Tajawal", "Segoe UI", sans-serif;
+  --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1c19;
+    --surface: #172a26;
+    --ink: #e4efeb;
+    --muted: #9bb3ac;
+    --line: #2a423c;
+    --accent: #4fc2a2;
+    --accent-soft: #1d3a33;
+    --gold: #e0b24d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1c19;
+  --surface: #172a26;
+  --ink: #e4efeb;
+  --muted: #9bb3ac;
+  --line: #2a423c;
+  --accent: #4fc2a2;
+  --accent-soft: #1d3a33;
+  --gold: #e0b24d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+.wrap { max-width: 640px; margin-inline: auto; }
+header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  padding-block: 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.titlerow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--font-display); font-size: 1.7rem; margin: 0; line-height: 1.3; text-wrap: balance; }
+.date { color: var(--muted); font-size: 0.95rem; }
+.meter { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.bar { flex: 1; height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+.count { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 5.5em; text-align: left; }
+main { display: flex; flex-direction: column; gap: 20px; padding-top: 20px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+section > h2 {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 0; padding: 12px 16px;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+  background: var(--accent-soft);
+}
+section > h2 small { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+ul { list-style: none; margin: 0; padding: 0; }
+li + li { border-top: 1px solid var(--line); }
+label { display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; cursor: pointer; min-width: 0; }
+label > span { min-width: 0; overflow-wrap: anywhere; }
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  flex: none; width: 26px; height: 26px; margin: 3px 0 0;
+  border: 2px solid var(--muted); border-radius: 7px; background: transparent;
+  display: grid; place-content: center; cursor: pointer;
+}
+input[type="checkbox"]::after {
+  content: ""; width: 7px; height: 13px;
+  border: solid var(--bg); border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0); transition: transform .12s ease;
+  margin-top: -3px;
+}
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+input[type="checkbox"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+input[type="checkbox"]:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); }
+.note { display: block; margin-top: 4px; font-size: 0.92rem; color: var(--muted); text-decoration: none; }
+input:checked + span .note { text-decoration: none; }
+.sub { padding-inline-start: 24px; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+button {
+  font: inherit; font-weight: 700; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.done-msg { display: none; background: var(--accent); color: var(--bg); border-radius: 10px; padding: 14px 16px; font-weight: 700; text-align: center; }
+.done-msg.show { display: block; }
+@media (prefers-reduced-motion: reduce) { .bar > i, input[type="checkbox"]::after { transition: none; } }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="titlerow">
+      <h1>يومي في شهر ١٠</h1>
+      <span class="date" id="date"></span>
+    </div>
+    <div class="meter">
+      <div class="bar" role="progressbar" aria-label="تقدم اليوم" id="progress"><i id="fill"></i></div>
+      <span class="count" id="count"></span>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div class="done-msg" id="doneMsg" style="margin-top:20px">كملتي يومك كله، تقبل الله منك</div>
+  <footer>
+    <span>العلامات بتتحفظ على جهازك، وبتبدأ من الأول كل يوم.</span>
+    <button type="button" id="reset">ابدأ اليوم من الأول</button>
+  </footer>
+</div>
+
+<script>
+var DATA = [
+  { t: "ملاحظة اليوم", items: [
+    "أصوّر اليوم كله علشان أحطه في شهر ١٠"
+  ]},
+  { t: "أول ما أصحى", items: [
+    "أصحى",
+    "الشهادة",
+    "أذكار الاستيقاظ",
+    "أعمل السرير",
+    "الذكر على لساني طول الوقت: استغفار",
+    "أذكار دخول الحمام",
+    { x: "أتوضى وضوء صحيح بالنية والبسملة" },
+    { x: "دعاء بعد الوضوء", n: "أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله، اللهم اجعلني من التوابين واجعلني من المتطهرين" },
+    "أغسل أسناني",
+    "أصب المياه السخنة وأسيبها تبرد شوية",
+    "Eye patch"
+  ]},
+  { t: "الفجر", items: [
+    "أصلي الفجر وأختم الصلاة وبعدها آية الكرسي",
+    "الصدقة بنية، أستحضرها",
+    "الذكر المضاعف",
+    "أذكار الصباح",
+    "أشرب المياه السخنة",
+    "أملا إزازة مياه معايا للرياضة"
+  ]},
+  { t: "الرياضة والعناية", items: [
+    "أشغل السيرة النبوية مع الرياضة",
+    "أبدأ رياضة: الغدد",
+    "أبدأ رياضة: اليوجا",
+    "أبدأ رياضة: التخسيس",
+    "آخد الفيتامينات",
+    "قراءة سورة يس",
+    "أسرّح شعري",
+    "أفطر فطار صحي",
+    "عصير صحي",
+    "أتفرج على حاجة",
+    "أعمل سكين كير"
+  ]},
+  { t: "الضحى والهدوء", items: [
+    "أصلي الضحى بتحديد أدعية معينة",
+    "أشوف الشروق وأقعد في البلكونة أتأمل",
+    "أقرا كتاب ربع ساعة",
+    "حفظ صفحتين من سورة البقرة: واحدة من الأول وواحدة من اللي هكمّلها",
+    "أدوّر على سنن مهجورة وأتبعها"
+  ]},
+  { t: "الخروج للشغل", items: [
+    "ألبس للشغل",
+    { x: "شنطة الشغل", n: "مرطب وصن بلوك" },
+    "أذكار الخروج",
+    "في الطريق: ذكر، آخر ١٠٠ مرة",
+    "أشتغل وأعقد النية الصحيحة، وأخلص شغلي لحد ١٢"
+  ]},
+  { t: "من ١٢ لـ ٢", items: [
+    "أشوف كورس n8n: ٣ فيديوهات",
+    "أشوف الكورس اللي سلمى قالت عليه: ٢ فيديو",
+    "أروح في الطريق وأقول الواقعة بنية الرزق",
+    { x: "أدعي كتير", n: "للعمرة، للسفر، للزواج، للجنة، لبابا وأهلي كلهم، بالهدوء والسكينة وعدم التعلق بالنسا والدنيا" }
+  ]},
+  { t: "الظهر والعصر", items: [
+    "أصلي الظهر في المصنع وأختم وآية الكرسي",
+    "أتغدى",
+    "عصير",
+    "أنام قيلولة ساعة",
+    "أساعد ماما في البيت لحد ما ترضى عني",
+    "أصلي العصر وأختم وآية الكرسي",
+    "الدعاء بإلحاح",
+    "أذكار المساء",
+    "أكتب الطلبات اللي عايزاها وأحسب كل حاجة",
+    "اسم من أسماء الله الحسنى",
+    "قصة نبي"
+  ]},
+  { t: "المغرب والعشاء", items: [
+    "أصلي المغرب وأختم وآية الكرسي",
+    "ألعب زومبا",
+    "أصلي العشاء وأختم وآية الكرسي",
+    "آخد نوتبوك وأروح أجيب الطلبات",
+    "أقعد في مكاني السري وأجيب إندومي",
+    "أكتب يومي كله",
+    "أخلي steps",
+    "أتعلم إنجليزي صح: كلود يعملي خطة أمشي عليها"
+  ]},
+  { t: "قبل النوم", items: [
+    "أذكار النوم",
+    "رياضة التمدد في السقف",
+    "تحديد ساعات النوم: أنام ١١ وأصحى ٥ ونص",
+    "قيام الليل"
+  ]}
+];
+
+(function () {
+  var nf = new Intl.NumberFormat("ar-EG");
+  var today = new Date();
+  var key = "roaa-day-" + today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { state = {}; }
+
+  function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+
+  document.getElementById("date").textContent =
+    new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(today);
+
+  var app = document.getElementById("app");
+  var total = 0;
+  var secEls = [];
+
+  DATA.forEach(function (sec, si) {
+    var s = document.createElement("section");
+    var h = document.createElement("h2");
+    var title = document.createElement("span");
+    title.textContent = sec.t;
+    var small = document.createElement("small");
+    h.appendChild(title); h.appendChild(small);
+    s.appendChild(h);
+    var ul = document.createElement("ul");
+    var ids = [];
+    sec.items.forEach(function (it, ii) {
+      var id = si + "-" + ii;
+      ids.push(id);
+      total++;
+      var text = typeof it === "string" ? it : it.x;
+      var note = typeof it === "string" ? "" : it.n;
+      var li = document.createElement("li");
+      var lab = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = "c-" + id;
+      cb.checked = !!state[id];
+      cb.addEventListener("change", function () {
+        if (cb.checked) state[id] = 1; else delete state[id];
+        save(); update();
+      });
+      var sp = document.createElement("span");
+      sp.textContent = text;
+      if (note) {
+        var n = document.createElement("span");
+        n.className = "note";
+        n.textContent = note;
+        sp.appendChild(n);
+      }
+      lab.appendChild(cb); lab.appendChild(sp);
+      li.appendChild(lab);
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    app.appendChild(s);
+    secEls.push({ small: small, ids: ids });
+  });
+
+  function update() {
+    var done = 0;
+    secEls.forEach(function (se) {
+      var d = 0;
+      se.ids.forEach(function (id) { if (state[id]) d++; });
+      done += d;
+      se.small.textContent = nf.format(d) + " / " + nf.format(se.ids.length);
+    });
+    document.getElementById("count").textContent = nf.format(done) + " من " + nf.format(total);
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    document.getElementById("fill").style.width = pct + "%";
+    var pb = document.getElementById("progress");
+    pb.setAttribute("aria-valuenow", pct);
+    pb.setAttribute("aria-valuemin", 0);
+    pb.setAttribute("aria-valuemax", 100);
+    document.getElementById("doneMsg").classList.toggle("show", done === total && total > 0);
+  }
+
+  document.getElementById("reset").addEventListener("click", function () {
+    state = {};
+    save();
+    var boxes = document.querySelectorAll("input[type=checkbox]");
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    update();
+  });
+
+  update();
+})();
+</script>
+
+</body></html>
